@@ -9,7 +9,6 @@ app.use(express.json());
 
 const EMAIL = process.env.OFFICIAL_EMAIL;
 
-// ---------- Utility Functions ----------
 const isPrime = (n) => {
   if (n < 2) return false;
   for (let i = 2; i * i <= n; i++) {
@@ -21,7 +20,6 @@ const isPrime = (n) => {
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const lcm = (a, b) => (a * b) / gcd(a, b);
 
-// ---------- POST /bfhl ----------
 app.post("/bfhl", async (req, res) => {
   try {
     const body = req.body;
@@ -33,7 +31,7 @@ app.post("/bfhl", async (req, res) => {
 
     const key = keys[0];
 
-    // Fibonacci
+
     if (key === "fibonacci") {
       const n = body.fibonacci;
       if (!Number.isInteger(n) || n < 0) {
@@ -54,7 +52,7 @@ app.post("/bfhl", async (req, res) => {
       });
     }
 
-    // Prime
+
     if (key === "prime") {
       const arr = body.prime;
       if (!Array.isArray(arr)) {
@@ -68,7 +66,7 @@ app.post("/bfhl", async (req, res) => {
       });
     }
 
-    // LCM
+
     if (key === "lcm") {
       const arr = body.lcm;
       if (!Array.isArray(arr) || arr.length === 0) {
@@ -82,7 +80,6 @@ app.post("/bfhl", async (req, res) => {
       });
     }
 
-    // HCF
     if (key === "hcf") {
       const arr = body.hcf;
       if (!Array.isArray(arr) || arr.length === 0) {
@@ -96,7 +93,6 @@ app.post("/bfhl", async (req, res) => {
       });
     }
 
-    // AI (FIXED)
     if (key === "AI") {
       const question = body.AI;
       if (typeof question !== "string") {
@@ -139,7 +135,6 @@ app.post("/bfhl", async (req, res) => {
   }
 });
 
-// ---------- GET /health ----------
 app.get("/health", (req, res) => {
   res.status(200).json({
     is_success: true,
@@ -147,7 +142,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-// ---------- Server ----------
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
